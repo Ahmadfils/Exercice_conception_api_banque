@@ -1,0 +1,75 @@
+name: smartbank_edgesec
+description: Application bancaire mobile SmartBank EdgeSec — Microservices, DevSecOps, Edge Cloud, IA Anti-Fraude.
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # Gestion d'état
+  flutter_riverpod: ^2.5.1
+  riverpod_annotation: ^2.3.5
+
+  # Navigation
+  go_router: ^14.2.0
+
+  # HTTP
+  dio: ^5.4.3+1
+
+  # Stockage sécurisé (JWT utilisateur)
+  flutter_secure_storage: ^9.2.4
+
+  # Préférences non sensibles (thème, langue)
+  shared_preferences: ^2.3.2
+
+  # Internationalisation — montants et dates
+  intl: ^0.19.0
+
+  # Graphiques
+  fl_chart: ^0.68.0
+
+  # Connectivité
+  connectivity_plus: ^7.3.2
+
+  # Notifications locales
+  flutter_local_notifications: ^22.2.0
+
+  # Icônes supplémentaires
+  cupertino_icons: ^1.0.8
+
+  # Égalité de valeur et copie
+  equatable: ^2.0.5
+
+  # JSON
+  json_annotation: ^4.9.0
+
+  # Logger
+  logger: ^2.4.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+  # Linting
+  flutter_lints: ^4.0.0
+
+  # Génération de code
+  build_runner: ^2.4.11
+  json_serializable: ^6.8.0
+  riverpod_generator: ^2.4.3
+  custom_lint: ^0.7.6
+  riverpod_lint: ^2.3.13
+
+flutter:
+  uses-material-design: true
+
+  # Polices Google Fonts intégrées (Inter)
+
+
+  assets:
+    - assets/images/
+    - assets/icons/

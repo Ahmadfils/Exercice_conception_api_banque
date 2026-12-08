@@ -1,0 +1,72 @@
+name: SmartBank EdgeSec Mobile CI/CD
+
+on:
+  push:
+    branches: [ "main", "develop" ]
+    paths:
+      - 'Mobile/smartbank_edgesec/**'
+      - '.github/workflows/flutter-mobile-ci.yml'
+  pull_request:
+    branches: [ "main" ]
+    paths:
+      - 'Mobile/smartbank_edgesec/**'
+
+jobs:
+  devsecops-flutter-pipeline:
+    name: DevSecOps Flutter Pipeline
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: Mobile/smartbank_edgesec
+
+    steps:
+      - name: Récupération du code source
+        uses: actions/checkout@v4
+
+      # ─── 1. Audit de sécurité des secrets (DevSecOps) ───
+      - name: Analyse de fuite de secrets (TruffleHog)
+        uses: trufflesecurity/trufflehog@main
+        continue-on-error: true
+        with:
+          base: ""
+          head: "HEAD"
+          extra_args: "--only-verified"
+
+      # ─── 2. Configuration Java & Flutter ───
+      - name: Configuration de Java 17 (Requis pour Gradle Android)
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Configuration de l'environnement Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.24.x'
+          channel: 'stable'
+          cache: true
+
+      # ─── 3. Dépendances et analyse statique ───
+      - name: Installation des dépendances Flutter
+        run: flutter pub get
+
+      - name: Vérification du formatage Dart
+        run: dart format --output=none --set-exit-if-changed .
+
+      - name: Analyse statique du code (Linting & Best Practices)
+        run: flutter analyze
+
+      # ─── 4. Tests automatisés ───
+      - name: Exécution des tests unitaires et widget (Palette 6 couleurs, JWT, DTOs)
+        run: flutter test --coverage
+
+      # ─── 5. Compilation APK Android Debug ───
+      - name: Compilation de l'APK Android (Debug)
+        run: flutter build apk --debug
+
+      - name: Archivage de l'artefact APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: smartbank-edgesec-debug-apk
+          path: Mobile/smartbank_edgesec/build/app/outputs/flutter-apk/app-debug.apk
+          retention-days: 7
